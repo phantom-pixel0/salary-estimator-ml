@@ -164,7 +164,7 @@ def load_model():
 
 @st.cache_data
 def load_data():
-    data = pd.read_csv("Employee_Salaries.csv")
+    data = pd.read_csv("Employee_Salaries_Cleaned.csv")
 
     data = data.drop(columns=["Department"], errors="ignore")
 
