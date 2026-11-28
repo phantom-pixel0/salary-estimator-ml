@@ -2,7 +2,7 @@
 
 A machine learning app that estimates a Montgomery County, MD government employee's **base salary** from their department, division and grade, with a typical range and a comparison to the grade median.
 
-**Live app:** [YOUR-STREAMLIT-LINK-HERE](https://your-app.streamlit.app)
+**Live app:**https://salary-estimator-ml-mcupsfmdukltooffee8ttw.streamlit.app/
 
 ![App screenshot](screenshot.png)
 
@@ -67,8 +67,8 @@ Evaluated on the held-out test set (2,059 employees):
 ## Run it locally
 
 ```bash
-git clone https://github.com/YOUR-USERNAME/YOUR-REPO.git
-cd YOUR-REPO
+git clone https://github.com/phantom-pixel0/salary-estimator-ml
+cd salary-estimator-ml
 python -m venv venv
 venv\Scripts\activate          # Windows  (Mac/Linux: source venv/bin/activate)
 pip install -r requirements.txt
