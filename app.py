@@ -34,6 +34,12 @@ st.markdown("""
     font-weight: 700;
 }
 
+/* Sidebar labels and hint text (fix: pale text on light sidebar) */
+[data-testid="stSidebar"] [data-testid="stWidgetLabel"] p,
+[data-testid="stSidebar"] [data-testid="stCaptionContainer"] {
+    color: #475569 !important;
+}
+
 /* Hero Header */
 .hero {
     background: linear-gradient(135deg, #12274D, #1F6FEB);
@@ -85,7 +91,7 @@ st.markdown("""
 .result-value {
     font-size: 3.2rem;
     font-weight: 800;
-    color: #12274D;
+    color: #12274D !important;
     margin-top: 8px;
     margin-bottom: 4px;
 }
@@ -103,6 +109,17 @@ st.markdown("""
     border-radius: 16px;
     padding: 20px;
     box-shadow: 0 4px 14px rgba(18,39,77,0.04);
+}
+
+/* Metric text colors (fix: pale numbers on white cards) */
+[data-testid="stMetricLabel"],
+[data-testid="stMetricLabel"] p {
+    color: #64748B !important;
+}
+
+[data-testid="stMetricValue"],
+[data-testid="stMetricValue"] div {
+    color: #12274D !important;
 }
 
 /* Buttons */
@@ -354,34 +371,17 @@ if predict_button:
 
 
     # ================= MAIN RESULT =================
-    st.markdown("## Your prediction")
-
     st.markdown(
-        f"""
-        <div class="result-card">
-            <div class="result-label">
-                Estimated Annual Base Salary
-            </div>
-
-            <div class="result-value">
-                {money(prediction)}
-            </div>
-
-            <div class="result-sub">
-                Department: {department}
-                <br>
-                Division: {division}
-                <br>
-                Grade: {grade}
-            </div>
-        </div>
-        """,
+        f'<div class="result-card">'
+        f'<div class="result-label">Estimated Annual Base Salary</div>'
+        f'<div class="result-value">{money(prediction)}</div>'
+        f'<div class="result-sub">Department: {department}<br>'
+        f'Division: {division}<br>Grade: {grade}</div>'
+        f'</div>',
         unsafe_allow_html=True
     )
 
-    st.write("")
-
-
+    
     # ================= RANGE =================
     st.subheader("Prediction range")
 
